@@ -110,17 +110,7 @@ fun TaskScreenContent(
                     }
 
                 uiState.tasks.isEmpty() -> {
-                    fun isEmpty (
-                        isLoading: Boolean,
-                        results: List<tasks>,
-                        error: String?
-                    ) {
-                    }
-                    when {
-                        isLoading -> CircularProgressIndicator()
-                        error != null -> Text("There are no tasks: $error")
-                        results.isEmpty() -> Text("No results yet.")
-                }
+
 
                     // TODO Q5-2: Display a helpful message that there are no tasks.
                 }
