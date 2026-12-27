@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -84,7 +83,11 @@ fun TaskScreenContent(
 
                 Button(
                     onClick = {
+
+
+
                         // TODO Q2-1: Trim and validate taskTitle.
+                        Button(onClick = { onAddTask }) { Text("Button") }
                         // If it is not blank, call onAddTask(...) and clear the field.
                     }
                 ) {
@@ -96,17 +99,42 @@ fun TaskScreenContent(
 
             when {
                 uiState.isLoading -> {
-                    // TODO Q5-1: Display a CircularProgressIndicator.
+
                 }
 
+                    // TODO Q5-1: Display a CircularProgressIndicator.
+
+
+
+
+                    }
+
                 uiState.tasks.isEmpty() -> {
+                    fun isEmpty (
+                        isLoading: Boolean,
+                        results: List<tasks>,
+                        error: String?
+                    ) {
+                    }
+                    when {
+                        isLoading -> CircularProgressIndicator()
+                        error != null -> Text("There are no tasks: $error")
+                        results.isEmpty() -> Text("No results yet.")
+                }
+
                     // TODO Q5-2: Display a helpful message that there are no tasks.
                 }
 
                 else -> {
+                    LazyColumn {
+                        items(results) { result -> isEmpty(result) }
                     // TODO Q1-1: Display uiState.tasks in a LazyColumn.
+
                     // Reuse TaskItem for every row.
-                    // TODO Q2-2: Pass a callback that calls
+                        items(results) { result -> isEmpty(result)
+
+
+                            // TODO Q2-2: Pass a callback that calls
                     // onTaskCompletionChange(task.id, newCompletionValue).
                 }
             }
